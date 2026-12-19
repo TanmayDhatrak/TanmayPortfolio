@@ -1,0 +1,38 @@
+body{background:radial-gradient(ellipse at 76% 0,#101f3b,transparent 52%),#050912;min-height:100vh}
+.wrap{width:min(90%,1100px)}.back{margin-right:auto;margin-left:25px}.jump,.back{font-size:.94rem;color:#c1cfe7}
+.introDemo{padding:52px 0 32px}.topic{color:#92baff}
+h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.052em;margin:16px 0}
+#subtitle{font-size:1.08rem;max-width:720px}.toolbar,.end,.line,.chips,.step{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar,.end{font-size:.9rem;color:var(--muted);padding:20px 0;border-top:1px solid var(--line)}
+.flag,.ok{color:#77e3c0}.warn{color:#ffd08a}.toolbar button{margin-left:auto}
+.end{margin:28px 0 40px;justify-content:space-between}.end .btn{min-height:44px;font-size:.93rem}.end a{margin-right:12px}
+#lab{--panel:#0c1627;display:grid;gap:18px;overflow-wrap:anywhere}#lab *{min-width:0}
+.two,.stats,.gallery{display:grid;gap:18px;grid-template-columns:minmax(0,0.84fr) minmax(0,1.4fr);align-items:start}
+.stats,.gallery{grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+.box,.stat{background:var(--panel);border:1px solid #27364e;border-radius:15px;padding:clamp(16px,2.4vw,28px)}
+.stat{background:linear-gradient(125deg,#11213a,#0b1425);padding:18px 22px}
+.stat b{display:block;letter-spacing:-.04em;font-weight:550;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.2}
+.stat small{display:block;color:#aac0de;margin-top:8px}.box h2{font-size:1.4rem;letter-spacing:-.03em;margin:0 0 14px}.box h3{margin:18px 0 10px;color:#9cbcf8}
+.box p{margin:8px 0 12px}.box p:last-child{margin-bottom:0}
+.line{padding:14px 0;border-top:1px solid #24324a;justify-content:space-between}.line>div{flex:1 1 130px}
+.line small,.muted{display:block;color:#adbed6;font-size:.91rem}
+button,select,input{font:500 .94rem/1.45 Geist,Arial,sans-serif;color:var(--ink);background:#111f34;border:1px solid #384d6d;border-radius:8px;padding:10px 14px;min-height:44px}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#1b3462;border-color:#79aaff}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #79aaff}
+button:disabled{cursor:default;opacity:.55}.action{background:#235bcf;border-color:#5d91ff}
+button.pick{width:100%;display:block;margin-top:10px;padding:14px}button.pick small{display:block;color:#b8cce8;margin-top:4px;font-size:.87rem}
+label{display:grid;gap:6px;color:#c7d6ef;margin:12px 0}select,input{max-width:100%;width:100%}
+.chips{gap:8px}.step{gap:8px}.step button{min-width:44px!important;text-align:center;font-size:1.1rem}
+.note{margin-top:18px;padding:14px 16px;border-left:3px solid #6b9dff;background:#12233c;line-height:1.55;border-radius:0 8px 8px 0}
+.note p{font-size:.95rem}.stamp{font:500 .82rem/1.6 Mono;color:#a5c4ff}
+.time{border-left:1px solid #355580;margin:18px 0 20px 6px;padding-left:20px}
+.event{position:relative;margin-bottom:14px}.event:before{content:'';position:absolute;left:-25px;top:8px;width:9px;height:9px;border-radius:50%;background:#75a7ff}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.keys button{text-align:center;font-size:1.24rem;border-radius:20px;min-height:54px}.keys .op{background:#89501b}.keys .wide{grid-column:span 2}
+.phone{border:4px solid #344966;background:#050911;border-radius:34px;padding:18px;max-width:338px;margin:0 auto;width:100%}
+output{display:block;text-align:right;font-size:2rem;overflow-wrap:anywhere;padding:10px}.gallery{max-height:380px;overflow:auto;grid-template-columns:repeat(2,1fr);padding:6px}.gallery button{padding:6px;font-size:.84rem}
+.land{display:block;width:100%;height:auto;border-radius:8px;stroke:none;fill:currentColor}
+.wideview{margin:14px 0}.wideview .land{max-height:210px}
+.bargraph{display:flex;gap:4px;height:12px;margin:18px 0}.bargraph span{border-radius:3px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.introDemo{padding:36px 0 26px}.back{margin-left:0}.toolbar{gap:8px}.toolbar>span:nth-child(2){order:3;width:100%}.stat{padding:14px}.stats{gap:8px}.stat small{font-size:.82rem;line-height:1.4}.jump,.back{font-size:.88rem}.box{padding:17px}.chips button{flex:auto;text-align:center}.stat b{font-size:1.55rem}.bar{gap:12px}.end .btn{height:auto;text-align:center;padding:9px}.brand img{width:41px}}
+@media(max-width:380px){.jump{display:none}.stat{padding:11px 8px}.box{padding:14px}.line{gap:8px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

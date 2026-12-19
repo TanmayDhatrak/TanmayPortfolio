@@ -45,13 +45,6 @@ cases.forEach((c,i)=>{
  b.innerHTML=`<span class="topic">${icon(c.icon)}${c.topic}</span><strong>${c.title}</strong><span class="summary">${c.summary}</span><span class="open">${icon('scan')}Open case</span>`;
  b.onclick=()=>openCase(i);$("#deck").append(b)
 });
-projects.forEach(p=>{
- const b=document.createElement("button");b.className="project";b.setAttribute('aria-haspopup','dialog');
- b.innerHTML=`<span><span class="tag">${p.status}</span><strong>${p.title}</strong></span><span class="summary">${p.description}</span><span class="plus" aria-hidden="true">+</span>`;
- b.onclick=()=>show(`<div class="eyebrow">${p.status}</div><h2 id="title">${p.title}</h2><p>${p.tags.join(' · ')}</p>${p.detail.map(([k,v])=>'<h4>'+k+'</h4><p>'+v+'</p>').join('')}${p.paper?'<a class="btn" target="_blank" rel="noopener" href="'+p.paper+'">Read the published paper</a>':''}`);
- $("#list").append(b)
-});
-
 let resetCopy;
 const copyButton = document.querySelector('#copy');
 copyButton.onclick = async () => {
