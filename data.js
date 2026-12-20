@@ -16,8 +16,8 @@ const socialConfig = {
    * Your GitHub username
    */
   github: {
-    username: 'Dtanmay-02',
-    url: 'https://github.com/Dtanmay-02',
+    username: 'TanmayDhatrak',
+    url: 'https://github.com/TanmayDhatrak',
     label: 'GitHub',
   },
 

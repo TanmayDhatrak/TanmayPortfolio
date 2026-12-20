@@ -1,10 +1,45 @@
 'use strict';
 const catalog = [
   [
+    "cloud",
+    "Cloud Identity Audit",
+    "Non-Human Identity Security",
+    "Review permissions for an application, a workload and an AI agent using activity logs and exceptions.",
+    []
+  ],
+  [
+    "access",
+    "Who Still Has Access?",
+    "Access governance",
+    "Reconcile staff permissions with changing job roles and retest the decisions.",
+    []
+  ],
+  [
+    "detection",
+    "Detection Engineering Test Suite",
+    "Detection engineering",
+    "Tune a sign-in rule and run it against six scenarios to see what it misses.",
+    []
+  ],
+  [
     "soc",
     "OpenSOC-AI",
     "Security operations",
     "Group related alerts into cases, inspect the evidence and decide what to escalate.",
+    []
+  ],
+  [
+    "hunt",
+    "Incident Response and Threat Hunting",
+    "Digital forensics",
+    "Follow a session across systems, isolate relevant events and check containment.",
+    []
+  ],
+  [
+    "notes",
+    "AI Incident Note Review",
+    "Evidence review",
+    "Check six claims in two simulated AI drafts against timestamped records.",
     []
   ],
   [
@@ -58,41 +93,6 @@ const catalog = [
         "E-commerce-Product-Page"
       ]
     ]
-  ],
-  [
-    "access",
-    "Who Still Has Access?",
-    "Access governance",
-    "Reconcile staff permissions with changing job roles and retest the decisions.",
-    []
-  ],
-  [
-    "detection",
-    "Detection Engineering Test Suite",
-    "Detection engineering",
-    "Tune a sign-in rule and run it against six scenarios to see what it misses.",
-    []
-  ],
-  [
-    "cloud",
-    "Cloud Identity Audit",
-    "Non-Human Identity Security",
-    "Review permissions for an application, a workload and an AI agent using activity logs and exceptions.",
-    []
-  ],
-  [
-    "hunt",
-    "Incident Response and Threat Hunting",
-    "Digital forensics",
-    "Follow a session across systems, isolate relevant events and check containment.",
-    []
-  ],
-  [
-    "notes",
-    "AI Incident Note Review",
-    "Evidence review",
-    "Check six claims in two simulated AI drafts against timestamped records.",
-    []
   ],
   [
     "marie",
@@ -318,7 +318,7 @@ if(ix<0){
  const [,name,tag,desc,links]=catalog[ix],next=catalog[(ix+1)%catalog.length];
  document.title=name+' | Tanmay Dhatrak';
  $('#title').textContent=name;$('#category').textContent=tag;$('#subtitle').textContent=desc;
- $('#origin').innerHTML=links.length?'Original projects · '+links.map(([label,repo])=>`<a class="textlink" href="https://github.com/Dtanmay-02/${repo}" target="_blank" rel="noopener noreferrer">${label}</a>`).join(' '):'<a class="textlink" href="https://github.com/Dtanmay-02/dtanmay-02.github.io/blob/main/demo.js">Prototype source</a>';
+ $('#origin').innerHTML=links.length?'Original projects · '+links.map(([label,repo])=>`<a class="textlink" href="https://github.com/TanmayDhatrak/${repo}" target="_blank" rel="noopener noreferrer">${label}</a>`).join(' '):'<a class="textlink" href="https://github.com/TanmayDhatrak/TanmayPortfolio/blob/main/demo.js">Prototype source</a>';
  $('#nextProject').href=url(next);$('#nextProject').textContent=next[1]+' →';
  $('.jump').href=url(next);$('.jump').textContent='Next project →';
  $('#reset').onclick=()=>{state={};render()};

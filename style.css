@@ -185,3 +185,45 @@ h5{font-size:1rem;margin:22px 0 0}
 @media(max-width:900px){.workitem{grid-template-columns:26px 1fr auto;gap:10px 16px}.blurb{grid-column:2/3}.visit{grid-area:1/3/3/4}.pilots article h4{min-height:0}}
 @media(max-width:550px){.workitem{grid-template-columns:1fr auto;gap:13px}.number{display:none}.workitem>span:nth-child(2){grid-column:1/-1}.blurb{grid-column:1/-1}.visit{grid-area:3/1;width:max-content;font-size:.94rem}.credcols{gap:0}.prep{flex-wrap:wrap;gap:8px}.pilots article{min-width:0}.role{line-height:1.5}.hero h1{font-size:clamp(4rem,18vw,5.5rem)}}
 @media(max-width:360px){.bar{gap:10px}#contact .btn{padding:0 8px;font-size:.8rem}.hero .actions{gap:10px}.hero .btn{padding:0 8px}.barrow{grid-template-columns:75px 1fr 45px}}
+
+/* Navigation, résumé and project gallery */
+@media(min-width:851px){.bar nav{position:static;transform:none;gap:clamp(14px,1.75vw,31px)}}
+.hero .actions{gap:9px}
+.hero .btn{padding:0 15px;gap:7px;min-height:48px;font-size:.92rem}
+.hero .cv{background:#111e34;border-color:#426195}
+.cv small{font:500 .65rem Mono;letter-spacing:.05em;color:#aecbff}
+.hero .btn:hover{background:#1b3870}
+@media(max-width:1220px){.hero .actions{display:grid;grid-template-columns:1.15fr 1fr;max-width:372px}.hero .btn{padding:0 6px}}
+@media(max-width:370px){.hero .btn{font-size:.805rem;gap:5px}.hero .cv small,.hero .primary svg{display:none}}
+#list{border:none}
+#list h3,.expgroup{margin:40px 0 17px;color:#98baff}
+#list h3:first-child{margin-top:25px}
+.expgroup+.explain{margin:0 0 14px;max-width:74ch}
+.expgroup+.timeline,.explain+.timeline{margin-top:18px}
+.projectgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.software{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.projectgrid .workitem{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px;border-radius:14px;padding:22px;background:#0a1221;border:1px solid #24344d;overflow:hidden}
+.projectgrid .tag{font-size:.71rem;letter-spacing:.065em;color:#96b9f9}
+.projectgrid strong{text-wrap:balance;line-height:1.18}
+.projectgrid .blurb{font-size:.955rem;margin-bottom:8px}
+.projectgrid .visit{margin-top:auto;font-size:.92rem;line-height:1.3;border:none;padding:0;color:#a8caff}
+.projectgrid .visit span{display:inline-block;transition:transform .2s}
+.projectgrid .workitem:hover,.projectgrid .workitem:focus-visible{background:#0e1b31;border-color:#5986cd;transform:translateY(-3px)}
+.projectgrid .workitem:is(:hover,:focus-visible) .visit{background:transparent;color:#f1f6ff}
+.projectgrid .workitem:is(:hover,:focus-visible) .visit span{transform:translate(3px,-3px)}
+.lead .workitem{background:linear-gradient(160deg,#112544,#0a1426);padding:0 24px 25px;border-color:#304968}
+.lead strong{font-size:clamp(1.5rem,2.1vw,1.95rem)}
+.lead .blurb{font-size:1rem}
+.lead .visit{background:#19355e;border:1px solid #34598e;padding:10px 16px;color:#e2eeff}
+.lead .workitem:is(:hover,:focus-visible) .visit{background:#2456ba}
+.signal{width:calc(100% + 48px);margin:0 -24px 9px;color:rgb(var(--c));background:radial-gradient(ellipse closest-side,rgb(var(--c)/.14),transparent),linear-gradient(90deg,#5781ab12 1px,transparent 1px) center/22px 22px,linear-gradient(#5781ab12 1px,transparent 1px) center/22px 22px,#091528;border-bottom:1px solid #293f5c}
+.signal svg{display:block;width:100%;height:auto;max-height:167px;stroke:rgb(var(--c)/.52);stroke-width:1.15}
+.signal .main{stroke:currentColor;stroke-width:2;filter:drop-shadow(0 0 5px rgb(var(--c)/.5))}
+.software .workitem{padding:19px;background:#080f1c}
+.software strong{font-size:1.18rem}
+.pilots article{scroll-margin-top:20px}
+.pilots article:target{border-color:#6894df}
+@media(max-width:1120px){.software{grid-template-columns:repeat(2,minmax(0,1fr))}.projectgrid{gap:13px}}
+@media(max-width:850px){.projectgrid:not(.software){grid-template-columns:1fr}.lead .workitem{display:grid;grid-template-columns:31% 1fr;gap:10px 20px;padding:20px;align-items:center}.lead .signal{width:100%;grid-area:1/1/4/2;margin:0;border-radius:10px}.lead .blurb,.lead .visit{grid-area:auto;grid-column:2}.lead .visit{justify-self:start}.lead strong{font-size:1.55rem}}
+@media(max-width:610px){.software{grid-template-columns:1fr}.lead .workitem{display:flex;padding:0 20px 22px;align-items:flex-start;gap:15px}.lead .signal{width:calc(100% + 40px);margin:0 -20px 4px}.signal svg{max-height:143px}.lead strong{font-size:1.65rem}}
+
