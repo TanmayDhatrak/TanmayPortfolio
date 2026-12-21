@@ -26,7 +26,7 @@ const catalog = [
     "OpenSOC-AI",
     "Security operations",
     "Group related alerts into cases, inspect the evidence and decide what to escalate.",
-    []
+    [["Source on GitHub","opensoc-ai-community"]]
   ],
   [
     "hunt",
@@ -318,7 +318,8 @@ if(ix<0){
  const [,name,tag,desc,links]=catalog[ix],next=catalog[(ix+1)%catalog.length];
  document.title=name+' | Tanmay Dhatrak';
  $('#title').textContent=name;$('#category').textContent=tag;$('#subtitle').textContent=desc;
- $('#origin').innerHTML=links.length?'Original projects · '+links.map(([label,repo])=>`<a class="textlink" href="https://github.com/TanmayDhatrak/${repo}" target="_blank" rel="noopener noreferrer">${label}</a>`).join(' '):'<a class="textlink" href="https://github.com/TanmayDhatrak/TanmayPortfolio/blob/main/demo.js">Prototype source</a>';
+ const prefix=key==='soc'?'<a class="textlink" href="./opensoc/">OpenSOC-AI live demo</a> · ':'Original projects · ';
+ $('#origin').innerHTML=links.length?prefix+links.map(([label,repo])=>`<a class="textlink" href="https://github.com/TanmayDhatrak/${repo}" target="_blank" rel="noopener noreferrer">${label}</a>`).join(' '):'<a class="textlink" href="https://github.com/TanmayDhatrak/TanmayPortfolio/blob/main/demo.js">Prototype source</a>';
  $('#nextProject').href=url(next);$('#nextProject').textContent=next[1]+' →';
  $('.jump').href=url(next);$('.jump').textContent='Next project →';
  $('#reset').onclick=()=>{state={};render()};

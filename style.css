@@ -208,6 +208,11 @@ h5{font-size:1rem;margin:22px 0 0}
 .projectgrid .blurb{font-size:.955rem;margin-bottom:8px}
 .projectgrid .visit{margin-top:auto;font-size:.92rem;line-height:1.3;border:none;padding:0;color:#a8caff}
 .projectgrid .visit span{display:inline-block;transition:transform .2s}
+.soc-card{position:relative}
+.soc-links{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:auto}
+.soc-links a:first-child::after{content:"";position:absolute;inset:0}
+.soc-links a:last-child{position:relative}
+.soc-links a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 .projectgrid .workitem:hover,.projectgrid .workitem:focus-visible{background:#0e1b31;border-color:#5986cd;transform:translateY(-3px)}
 .projectgrid .workitem:is(:hover,:focus-visible) .visit{background:transparent;color:#f1f6ff}
 .projectgrid .workitem:is(:hover,:focus-visible) .visit span{transform:translate(3px,-3px)}
