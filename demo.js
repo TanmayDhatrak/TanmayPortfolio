@@ -26,7 +26,7 @@ const catalog = [
     "AlertLantern",
     "Security operations",
     "Group related alerts into cases, inspect the evidence and decide what to escalate.",
-    [["Source on GitHub","opensoc-ai-community"]]
+    [["Source on GitHub","AlertLantern"]]
   ],
   [
     "hunt",
