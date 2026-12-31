@@ -1,0 +1,9 @@
+Marie, public version. Part of Tanmay Dhatrak's portfolio.
+
+Her full AI runs in the visitor's browser and is loaded only when the visitor asks for it:
+- WebLLM 0.2.89 by the MLC team, Apache License 2.0. A copy is in vendor/web-llm-LICENSE.txt.
+  https://github.com/mlc-ai/web-llm (source map comment removed, otherwise unchanged)
+- Qwen3 1.7B by the Qwen team, Apache License 2.0, converted by the MLC team.
+  https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC (loaded from Hugging Face, not stored here)
+
+Facts are looked up on Wikipedia, whose text is available under CC BY-SA 4.0. Each answer links to its article.

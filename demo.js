@@ -97,8 +97,8 @@ const catalog = [
   [
     "marie",
     "Marie",
-    "Offline assistant",
-    "Search a local notebook and turn a project brief into a checklist with a rule-based assistant.",
+    "Personal AI assistant",
+    "Talk to an AI assistant by voice or text. She runs in your browser.",
     []
   ]
 ];
@@ -107,7 +107,8 @@ const $=s=>document.querySelector(s);
 const key=new URLSearchParams(location.search).get('project');
 const ix=catalog.findIndex(p=>p[0]===key);
 const lab=$('#lab');
-const url=p=>'demo.html?project='+p[0];
+const url=p=>p[0]==='marie'?'./marie/':'demo.html?project='+p[0];
+if(key==='marie')location.replace('./marie/');
 const box=(t,s)=>`<section class="box"><h2>${t}</h2>${s}</section>`;
 const pair=(a,b)=>`<div class="two">${a}${b}</div>`;
 const stats=(...rows)=>`<div class="stats">${rows.map(([value,name])=>`<div class="stat"><b>${value}</b><small>${name}</small></div>`).join('')}</div>`;
@@ -279,29 +280,8 @@ views.android=(s,c,i)=>{
  `<div class="phone">${s.tab?'<div class="gallery">'+Array.from({length:s.max},(_,j)=>btn(landscape(j)+'Study '+(j+1),'art',j,s.selected===j)).join('')+'</div>'+btn('Load six more','more','',null,'pick',s.max>=30):
  '<div class="stamp">'+(s.op?s.prev+' '+s.op:'Calculator')+'</div><output>'+s.value+'</output><div class="keys">'+keys.map((x,j)=>btn(x,'key',j,null,j===16?'wide':/[÷×−+=]/.test(x)?'op':'')).join('')+'</div>'}</div>`);
 };
-views.marie=(s,c,i)=>{
- const library=[
- ['Handoff','Record the affected service, the UTC timeline and any evidence gaps.','Confirm the service|Attach the timeline|List evidence gaps'],
- ['Access review','Compare grants to job duties, ask owners about exceptions and verify changes.','Match grants to duties|Check exception dates|Retest access'],
- ['Release','Check navigation, review the mobile layout and test every public demo.','Check navigation|Inspect mobile layout|Test all ten demos']];
- s.list??=[];s.done??=[];s.msg??='Try a command or search the three sample notes.';
- if(c==='send'||c==='suggest'){
- const q=(c==='send'?$('#query').value:['Find access','Checklist release','Show notes'][i]).trim().toLowerCase();
- const term=q.replace(/^(find|checklist|search) */,'');
- const results=library.filter(x=>x.join(' ').toLowerCase().includes(term));
- if(q.startsWith('checklist')&&term&&results.length===1){
- s.list=results[0][2].split('|');s.done=[];s.msg='Created three tasks from '+results[0][0]+'.';
- }else if(q==='show notes')s.msg=library.map(x=>x[0]+' · '+x[1]).join('<br><br>');
- else if(q&&results.length)s.msg=results.map(x=>x[0]+' · '+x[1]).join('<br>');
- else s.msg='Try “Find handoff” or “Checklist access”. I can only use the sample notebook.';
- }
- if(c==='toggle')s.done[i]=!s.done[i];
- return pair(box('Sample notebook',library.map(([t,desc])=>line(t,desc)).join('')+legend('The prototype uses local command matching. It has no microphone, external model or device access.')),
- box('Ask Marie',tabs(['Find access','Checklist release','Show notes'],'suggest',null)+
- '<form><label>Command<input id="query" maxlength="100" autocomplete="off" placeholder="Checklist handoff"></label><button class="action">Run command</button></form>'+note('Marie',s.msg)+
- (s.list.length?'<h3>Checklist · '+s.done.filter(Boolean).length+' of 3</h3>'+s.list.map((x,j)=>btn((s.done[j]?'✓ ':'○ ')+x,'toggle',j,!!s.done[j],'pick')).join(''):'')));
-};
 function render(c='',i=0){
+ if(!views[key])return;
  let scroll=lab.querySelector('.gallery')?.scrollTop||0;
  lab.innerHTML=views[key](state,c,i);
  const g=lab.querySelector('.gallery');

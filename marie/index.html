@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'self' https://en.wikipedia.org https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#030c13">
+<title>Marie | Personal AI assistant by Tanmay Dhatrak</title>
+<link rel="canonical" href="https://tanmaydhatrak.github.io/TanmayPortfolio/marie/">
+<meta name="description" content="Talk to Marie, the personal AI assistant built by Tanmay Dhatrak. Ask about Tanmay’s work or anything else. She runs in your own browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marie | Personal AI assistant by Tanmay Dhatrak">
+<meta property="og:description" content="Talk to Marie, a personal AI assistant drawn as a living neural network. She runs in your own browser.">
+<meta property="og:url" content="https://tanmaydhatrak.github.io/TanmayPortfolio/marie/">
+<link rel="icon" href="faces/marie-small.webp" type="image/webp">
+<link rel="stylesheet" href="marie.css?v=1">
+<script src="face.js?v=1" defer></script>
+<script type="module" src="marie.js?v=1"></script>
+</head>
+<body data-persona="marie" class="fresh">
+<div class="hud">
+  <header class="top">
+    <div class="identity"><a class="kicker back" href="../index.html#projects">← Tanmay’s portfolio</a><h1 id="wordmark" class="wordmark">Marie</h1></div>
+    <div class="state"><i class="dot" aria-hidden="true"></i><span id="state-text">Online</span></div>
+    <div class="tools"><button type="button" id="voice-toggle" class="plain" aria-pressed="true">Voice: on</button><button type="button" id="info-toggle" class="plain" aria-expanded="false" aria-controls="right">About her</button></div>
+  </header>
+
+  <aside class="side left" aria-label="Things to ask">
+    <h2>Ask about Tanmay</h2>
+    <div class="asks"><button type="button" data-ask="Who is Tanmay?">Who is Tanmay?</button><button type="button" data-ask="Show me the projects">Projects</button><button type="button" data-ask="What experience does Tanmay have?">Experience</button><button type="button" data-ask="Which certifications does Tanmay have?">Certifications</button><button type="button" data-ask="Is Tanmay available for work?">Available for work?</button></div>
+    <h2>Or anything else</h2>
+    <div class="asks"><button type="button" data-ask="What is phishing?">What is phishing?</button><button type="button" data-ask="What time is it in Tokyo?">Time in Tokyo</button><button type="button" data-ask="Tell me a joke">A joke</button><button type="button" data-ask="What can you do?">What can you do?</button></div>
+  </aside>
+
+  <section class="stage" aria-label="Marie">
+    <p class="mood" id="mood" role="status">Say hello</p>
+    <div class="space"><div class="reactor" id="reactor"><div id="rings" class="rings" aria-hidden="true"></div>
+      <canvas id="face" role="img" aria-label="Marie, drawn as a living neural network"></canvas>
+      <img id="face-still" src="faces/marie.webp" alt="Marie, drawn as a neural network" hidden></div></div>
+    <div class="twins" role="group" aria-label="Choose who you talk to"><button type="button" data-twin="marie" aria-pressed="true">Marie</button><button type="button" data-twin="star" aria-pressed="false">Star</button></div>
+  </section>
+
+  <main class="talk">
+    <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+    <noscript><p class="log">Please switch on JavaScript to talk to Marie.</p></noscript>
+    <form class="composer" id="composer">
+      <button type="button" id="mic" class="round" aria-label="Talk to Marie" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <label class="sr-only" for="words">Your message</label>
+      <input id="words" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Talk to Marie">
+      <button type="button" id="stop" class="round" aria-label="Stop" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/></svg></button>
+      <button type="submit" class="round send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </main>
+
+  <aside class="side right" id="right" aria-label="About Marie">
+    <button type="button" id="info-close" class="plain close">Close</button>
+    <h2>Her brain</h2>
+    <p class="mode" id="mode">Quick answers</p>
+    <p id="brain-text">She knows Tanmay’s work, does sums and clocks, and looks up facts on Wikipedia.</p>
+    <button type="button" id="wake" class="action" hidden>Wake her full AI</button>
+    <div class="bar" id="bar" role="progressbar" aria-label="Loading her AI" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+    <p class="small" id="wake-note"></p>
+    <button type="button" id="forget" class="plain" hidden>Remove the AI from this browser</button>
+    <h2>Two Maries</h2>
+    <p>The full Marie runs on Tanmay’s laptop. She works offline, opens apps, sets reminders and reads documents. This public version runs in your browser and can’t reach that laptop.</p>
+    <h2>Your privacy</h2>
+    <p>This chat is not saved and disappears when you close the page. Questions she looks up go to Wikipedia. Your browser’s own voice features may use its maker’s service.</p>
+    <p class="small"><a href="NOTICE.txt">Credits</a></p>
+  </aside>
+</div>
+</body>
+</html>
