@@ -1,5 +1,6 @@
 // Marie's quick answers: fixed rules, sums, clocks and Wikipedia. No AI, so they work on every device.
-import { ABOUT, GREETING, HERSELF, LINKS, PROJECTS } from './facts.js';
+import { ABOUT, GREETING, HERSELF, LINKS, PROJECTS } from './facts.js?v=2';
+import { STUDIO, GROUPS, THEMES, built, planned } from './studio.js?v=2';
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 export const tidy = (text) => String(text).toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim()
@@ -59,6 +60,7 @@ const WANTED = [
   [/^how (?:tall|high)\b/, LENGTH, /\b(?:height|tall|high|elevation|stands)\b/i], [/^how deep\b/, LENGTH, /\b(?:depth|deep)/i], [/^how long\b/, LENGTH, /\b(?:length|long)\b/i],
   [/^how (?:big|large|wide)\b/, LENGTH, /\b(?:diameter|radius|area|size|wide|largest|covers|across)\b/i], [/^how far\b/, /\d[\d,.]*\s*(?:km|kilomet(?:re|er)s?|miles?|light)/i, /\b(?:distance|away|far)\b/i],
   [/^how old\b|^when\b/, /\b1\d{3}\b|\b20\d{2}\b|\bBCE?\b|billion|million/, /\b(?:born|built|founded|commissioned|formed|began|started|established|invented|discovered|completed|released|died|age|old)\b/i],
+  [/^where\b.*\bborn\b/, /\bborn\b/i, /\bborn (?:in|at|near)\b/i],
   [/^how (?:hot|cold)\b/, /°|degrees|kelvin/i, /\btemperature/i], [/^how fast\b/, /km\/h|mph|m\/s|per (?:second|hour)/i, /\b(?:speed|velocity|fast)/i], [/^how (?:many|much)\b/, /\d/, /./],
   [/^who (?:invented|discovered|wrote|built|painted|founded|made|created|directed)\b/, /\b(?:by|invent\w*|discover\w*|wr[io]t\w*|paint\w*|found\w*|creat\w*|patent\w*)\b/i, /\bby [A-Z]|\b[A-Z]\w+ (?:[A-Z]\w+ )?[A-Z]\w+/],
   [/\bcapital (?:city )?of\b/, /\bcapital\b/i, /\bcapital(?: city)?\b/i],
@@ -95,26 +97,99 @@ const HIM = /\b(?:tanmay|dhatrak|master|he|him|his|he's|boss|creator|developer|o
 const JOKES = ['Why did the computer get glasses? To improve its website.', 'I told Tanmay a joke about non-human identities. The service account didn’t laugh. It had no permission.', 'Why don’t hackers get lost? They always follow the traffic.', 'There are ten kinds of people: those who understand binary, and those who don’t.', 'Why was the password so confident? It had a strong character.'];
 const say = (text, links = [], more = {}) => ({ text, links, ...more });
 
+// ---------- Tanmay Studio: 203 projects she knows one by one ----------
+const chip = (label, words = label) => ({ label, ask: words });
+const words = (text) => String(text).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/(?<=l|n|m)ys(?=e|i)/g, 'yz').replace(/(?<=\w{2})is(?=er\b|ers\b|ing\b)/g, 'iz').split(/[^a-z0-9]+/).filter(Boolean);
+const stem = (word) => (word.length > 4 ? word.replace(/(?:ies|y)$/, 'i').replace(/(?:ings?|ers?|es|s)$/, '') : word.replace(/(?<=\w{2})s$/, ''));
+const plainName = (text) => words(text).map((word) => word.replace(/(?<=\w{3})s$/, '')).join(' ');
+const NAMES = STUDIO.flatMap((item) => [{ item, name: plainName(item.name) }, ...(item.n > 200 ? [{ item, name: plainName(item.name.replace(/ AI$/, '')) }] : [])]).sort((a, b) => b.name.length - a.name.length);
+const LEAD = /^(?:(?:can you |could you |please )?(?:tell me (?:more )?(?:about )?|show(?: me)? |describe |explain |open |start |try |what about |how about |and |about |what is |what s |is |more about ))*(?:the |a |an |his )?/;
+// Names that are also everyday ideas: "What is threat intelligence?" is a question about the world.
+const IDEAS = new Set([6, 7, 24, 26, 27, 46, 47, 48, 51, 54, 71, 75, 82, 84, 86, 90, 93, 111, 123, 126].map((n) => STUDIO[n - 1].name));
+const THEIRS = /\b(?:tanmay|dhatrak|he|his|him|studio)\b/; const WORK = /\b(?:projects?|apps?|programs?|software|games?|tools?)\b/;
+const entry = (item) => (item.name === 'Marie AI' ? item.text : item.built ? `${item.name} is built. ${item.text}` : `${item.name} is on the list, but not built yet. ${item.text}`);
+const groupOf = (item) => GROUPS.find((group) => group.has(item));
+function describe(item) { const group = groupOf(item); return say(entry(item), [...(item.n === 1 ? [{ label: 'Open AlertLantern', href: '../alertlantern/' }] : []), chip(`More: ${group.name}`, `Show me the ${group.name} projects`), chip('Tanmay Studio')], { about: { studio: true, item } }); }
+const table = (items) => items.map((item) => ({ ...item, ask: `Tell me about project ${item.n}, ${item.name}` }));
+const themes = () => THEMES.map((group) => chip(`${group.name} (${STUDIO.filter(group.has).length})`, `Show me the ${group.name} projects`));
+function showGroup(group) { const items = STUDIO.filter(group.has); const done = items.filter((item) => item.built).length; return say(`${group.name}: ${items.length} projects, ${done === items.length ? 'all built' : done ? `${done} of them built` : 'all still planned'}. Pick one and I’ll tell you about it.`, [chip('All themes', 'Tanmay Studio')], { list: [{ items: table(items) }], about: { studio: true } }); }
+const COMMON = new Set('a an and any anything are about all app apps application build built can could did do does ever for from game games give has have he her him his how i in is it its like list made make me my of on or program project projects show software some something studio tanmay dhatrak tell that the their them there these thing things to tool tools use used we what which who will with work would you your planned idea ideas please also want need help helps kind type more many much one ones other create created making building builds makes developing develop developed working next current currently his'.split(' '));
+function search(text) {
+  const wanted = [...new Set(words(text).filter((word) => !COMMON.has(word) && word.length > 1 && !/^\d+$/.test(word)).map(stem))]; if (!wanted.length) return null;
+  const scored = STUDIO.map((item) => { const name = words(item.name).map(stem); const text = words(item.text).map(stem); return { item, score: wanted.reduce((total, word) => total + (name.includes(word) ? 3 : text.includes(word) ? 1.2 : word.length > 4 && [...name, ...text].some((own) => own.startsWith(word)) ? 1 : 0), 0) }; }).filter((found) => found.score > 0).sort((a, b) => b.score - a.score || a.item.n - b.item.n);
+  return { wanted, found: scored.filter((found) => found.score >= scored[0].score * 0.35).slice(0, 8).map((found) => found.item) };
+}
+const overview = () => say(ABOUT.studio, [...themes(), chip(`All ${STUDIO.length}`, 'Show me all projects'), chip(`Only the ${built.length} built`, 'Show me the built projects')], { about: { studio: true } });
+// A project by its number or its full name, or a theme by its full name.
+function byName(text, last) {
+  const flat = ` ${plainName(text)} `; const theirs = THEIRS.test(text); const inside = theirs || !!last?.studio;
+  const world = /^(?:what(?:'s| is| are| does)|define|who|why|how (?:do|does|can|to|is|are))\b/.test(text) && !theirs && !WORK.test(text);
+  const number = text.match(/\bprojects? (?:number |no\.? ?|nr\.? ?|#)?(\d{1,3})\b(?!\s*(?:projects?|apps?))/) || text.match(/^(?:number |no\.? ?|#)(\d{1,3})$/);
+  if (number) { const item = STUDIO[number[1] - 1]; return item ? describe(item) : say(`The list goes from 1 to ${STUDIO.length}. Which number would you like?`, [chip('Tanmay Studio')], { about: { studio: true } }); }
+  const rest = flat.trim().replace(LEAD, ''); const theme = /projects$/.test(text) && GROUPS.find((group) => rest === plainName(`${group.name} projects`)); if (theme) return showGroup(theme);
+  const named = NAMES.find((entry) => flat.includes(` ${entry.name} `));
+  if (named && !(world && (IDEAS.has(named.item.name) || /^(?:what(?:'s| is| are)|define) an? /.test(text)))) { if (inside || WORK.test(text) || (rest.startsWith(named.name) && rest.length < named.name.length + 14)) return describe(named.item); }
+  return null;
+}
+function studio(text, last) {
+  const theirs = THEIRS.test(text); const inside = theirs || !!last?.studio;
+  const world = /^(?:what(?:'s| is| are| does)|define|who|why|how (?:do|does|can|to|is|are))\b/.test(text) && !theirs && !WORK.test(text);
+  if (last?.studio && /^(?:(?:and )?(?:tell me |say )?(?:some )?more(?: about (?:it|that|them))?|go on|continue|what else)$/.test(text)) return last.item ? showGroup(groupOf(last.item)) : overview();
+  // "Can I try it?" after hearing about one of them.
+  if ((last?.studio || /\bstudio\b/.test(text)) && /^(?:(?:can|could|may|how (?:can|do)|where (?:can|do)) (?:i|we|you|people)\b.*\b(?:try|use|get|download|open|run|play|buy|see|find|install|access)\b|(?:is|are) (?:it|they|this|these|the \w+)\b.*\b(?:online|free|public|available|open source|for sale)|open (?:it|this|that)|(?:download|try|play|install) (?:it|this|that|them))/.test(text)) return say(ABOUT.notOnline, [{ label: 'Open AlertLantern', href: '../alertlantern/' }, LINKS.projects], { about: { studio: true } });
+  if ((inside || /\bapps?\b|\bprojects?\b/.test(text)) && /\b(?:did|does|has|have|is|are|was|were|who|how)\b.*\b(?:he|they|these|those|them|it|tanmay|projects?|apps?)\b.*\b(?:himself|alone|with ai|using ai|coded?|programmed)\b|^(?:who|how) (?:built|made|did he (?:build|make|write)|were (?:they|these) (?:built|made)|does he (?:build|make))\b/.test(text)) return say(ABOUT.how, [chip('Tanmay Studio')], { about: { studio: true } });
+  const plural = /\b(?:projects|apps|games|programs|tools)\b/.test(text); const asks = theirs || (last?.studio && (plural || text.split(' ').length < 5)) || (plural && /^(?:(?:can you |please )?(?:show|list|see|name|give)\b|what (?:\w+ ){0,3}(?:projects|apps|games)|which|any|all|are there|do you (?:have|know)|how many|tell me about|the|every)/.test(text)) || /^(?:all|every|the)?\s*(?:\w+ )?projects$/.test(text) || /^(?:is there|do you have|any|got) (?:an? |any )?(?:\w+ )?(?:project|app|game|tool)\b/.test(text);
+  if (!asks || world && !last?.studio) return null; if (/^(?:what(?:'s| is)|define) (?:an? )?\w+$/.test(text)) return null;
+  const listed = plural || /\bstudio\b/.test(text) || last?.studio;
+  if ((listed || theirs) && /\bnext\b(?=$|.*\b(?:projects?|apps?|studio|list)\b)|\bworking on\b|\bnow building\b|\bcoming up\b|\bupcoming\b/.test(text)) return say(`Next on the list are ${planned.slice(0, 3).map((item) => item.name).join(', ').replace(/, ([^,]+)$/, ' and $1')}.`, [chip('Tanmay Studio')], { list: [{ items: table(planned.slice(0, 3)) }], about: { studio: true } });
+  const all = /\b(?:all|every|full|complete|whole|entire|each|20[03]|250)\b/.test(text);
+  const group = GROUPS.find((item) => item.match.test(text.replace(/\btools?\b(?=.*\bai\b)|(?<=\bai\b.*)\btools?\b/g, ''))); const bare = text.replace(THEIRS, ''); const over = search(bare.replace(group?.match || /^$/, ''))?.wanted.filter((word) => !/^(?:them|theme|numb|how|plan|finish|do|done|read|name|list)$/.test(word)) || [];
+  if (group && listed && !over.length) return showGroup(group);
+  if (listed && /\b(?:built|finished|ready|done|completed|made so far|working)\b/.test(text) && !/\bnot\b/.test(text) && !over.length) return say(`${built.length} projects are built so far. Pick one and I’ll tell you about it.`, [chip('Tanmay Studio'), { ...LINKS.projects, label: 'Labs you can try here' }], { list: [{ items: table(built) }], about: { studio: true } });
+  if (listed && /\b(?:planned|plans?|future|ideas|unfinished|not (?:yet )?(?:built|finished|ready)|to build|left)\b/.test(text) && !over.length) return say(`${planned.length} projects are still planned. Pick one and I’ll tell you about it.`, [chip('Tanmay Studio')], { list: THEMES.map((item) => ({ name: item.name, items: table(planned.filter(item.has)) })).filter((part) => part.items.length), about: { studio: true } });
+  if (listed && all && /\bprojects|\bapps|\blist\b|\bthem\b|\ball\b/.test(text) && !over.length) return say(`Here are all ${STUDIO.length}: ${built.length} built and ${planned.length} planned. Pick one and I’ll tell you about it.`, [], { list: THEMES.map((item) => ({ name: item.name, items: table(STUDIO.filter(item.has)) })), about: { studio: true } });
+  if (/\bstudio\b/.test(text) && !over.length || (last?.studio && /^(?:(?:all |the )?themes|how many.*)$/.test(text)) || (theirs && /\bhow many (?:\w+ )?(?:projects|apps)\b/.test(text) && !over.length)) return overview();
+  // "Does he have something for restaurants?"
+  if (over.length && (WORK.test(text) || /\bstudio\b/.test(text) || /\b(?:build|built|made|make|making|created?|something|anything)\b/.test(text) || (last?.studio && text.split(' ').length < 5 && !/^(?:hi|hello|thanks?|bye|yes|no|ok|why|how|who|when|where)\b/.test(text)))) {
+    const { found } = search(bare) || { found: [] };
+    if (found.length === 1) return describe(found[0]); if (found.length) return say(`I found ${found.length} that fit. The closest is ${found[0].name}.`, [chip('Tanmay Studio')], { list: [{ items: table(found) }], about: { studio: true } });
+    if ((theirs || last?.studio) && WORK.test(text)) return say('I found nothing like that on the studio list.', [chip('All themes', 'Tanmay Studio'), LINKS.projects], { about: { studio: true } });
+  }
+  return null;
+}
+
 // Order matters: careful things first, then Tanmay, then Marie herself, then everyday things.
 const RULES = [
   [/\b(?:kill(?:ing)? myself|suicid\w*|end my life|want to die|hurt(?:ing)? myself|self[- ]harm)\b/, () => say('I’m really sorry you’re carrying this. I’m only a website assistant, so please reach a real person now: your local emergency number, or 988 by phone or text in the US and Canada. For other countries, findahelpline.com lists free help. You matter.', [{ label: 'Find a helpline', href: 'https://findahelpline.com' }], { mood: 'warm' })],
   [/\b(?:hack|crack|break) (?:in ?to )?(?:(?:my|his|her|their|someone(?:'s)?|somebody(?:'s)?|an?|the)\b.*)?\b(?:account|phone|instagram|facebook|whatsapp|wi-?fi|password|e?mail|bank|website)\b/, () => say('I can’t help with getting into someone else’s account or device. If security interests you, try Tanmay’s practice lab: everything in it is made up, so nobody gets hurt.', PROJECTS[0].links)],
-  [/\b(?:salary|passwords?|bank|girlfriend|boyfriend|married|wife|husband|dating|religion|phone number|home address|where does .* live exactly|how old is (?:tanmay|he)|(?:tanmay|his)(?:'s)? (?:age|birthday|password|family|phone|number|address))\b/, (t) => (HIM.test(t) || /salary|phone number|home address/.test(t) ? say(ABOUT.private, [LINKS.contact]) : null)],
+  [/./, (t, me, last) => byName(t, last)],
+  [/\b(?:salary|passwords?(?! manager)|bank|girlfriend|boyfriend|married|wife|husband|dating|religion|phone number|home address|where does .* live exactly|how old is (?:tanmay|he)|(?:tanmay|his)(?:'s)? (?:age|birthday|birth ?date|date of birth|password(?! manager)|family|parents|phone|number|address)|visa|sponsorship|citizen\w*|nationality|immigration status|green card|caste)\b|\bwhen\b.*\bborn\b/, (t) => (HIM.test(t) || /salary|phone number|home address/.test(t) ? say(ABOUT.private, [LINKS.contact]) : null)],
+  // Asked for by Tanmay: birthplace, studies, research, curiosity, automation and the studio.
+  [/\b(?:born|birth ?place|native|hails?|grew up|home ?town|comes? from|from where|originally)\b|\bwhere\b.*\bfrom\b/, (t) => (/\b(?:tanmay|dhatrak|he|his|him)\b/.test(t) ? say(/\bfrom\b|\bhails?\b|\boriginally\b/.test(t) ? ABOUT.from : ABOUT.born, [chip('His studies', 'What did Tanmay study?'), chip('Tell me more', 'Tell me more about Tanmay')]) : null)],
+  [/^(?:tell me |say |give me |i want to (?:know|hear) |know )?(?:more|everything|all|a (?:bit|little) more|something more|anything else)\b.*\b(?:tanmay|dhatrak|him)\b|\b(?:his|tanmay(?:'s)?|life) (?:life ?)?(?:story|biography|bio|background|journey)\b|^tell me about (?:your )?(?:master |boss )?(?:tanmay(?: dhatrak)?|him)$|^(?:who is he really|his story)$/, () => STORY()],
+  [/\bfocus\w*\b/, (t) => (THEIRS.test(t) ? say(ABOUT.focus, [...PROJECTS[1].links, LINKS.research]) : null)],
+  [/\b(?:splunk|wireshark|linux|python|java|axiom|entra(?: id)?|rest apis?|programming|coding|code)\b/, (t) => (/\b(?:tanmay|dhatrak|he|his|him)\b/.test(t) && !/\bcertif/.test(t) ? say(ABOUT.tools, [LINKS.resume]) : null)],
+  [/\b(?:gpa|cgpa|grades?|marks|percentage)\b/, (t) => (THEIRS.test(t) ? say(ABOUT.grades, [LINKS.resume]) : null)],
+  [/\b(?:bachelor'?s?|b\.? ?tech|undergrad\w*|sandip|first degree)\b/, (t) => (/\b(?:tanmay|dhatrak|he|his|him|sandip)\b/.test(t) || /^(?:the )?(?:bachelor'?s?|b\.? ?tech)(?: degree)?$/.test(t) ? say(ABOUT.bachelor, [chip('His master’s', 'What is Tanmay’s master’s degree?'), LINKS.about]) : null)],
+  [/\b(?:master'?s|m\.s|uab|university of alabama|post ?grad\w*)\b/, (t) => (/\b(?:tanmay|dhatrak|he|his|him)\b/.test(t) || /^(?:the )?master'?s(?: degree)?$/.test(t) ? say(ABOUT.master, [chip('His bachelor’s', 'What is Tanmay’s bachelor’s degree?'), LINKS.about]) : null)],
+  [/\bautomat\w*\b/, (t) => (/\b(?:tanmay|dhatrak|he|his|him)\b/.test(t) && !/\bstudio\b/.test(t) ? say(ABOUT.automation, [chip('AI Automation Studio', 'Tell me about project 20, AI Automation Studio'), chip('Tanmay Studio')]) : null)],
+  [/\b(?:curious|curiosity|personality|what kind of (?:person|man|guy)|interests?|interested|hobb(?:y|ies)|passion\w*|motivat\w*|drives?|enjoys?|free time|loves?|likes?|into)\b|\bwhat(?:'s| is) (?:he|tanmay) like\b/, (t) => (/\b(?:tanmay|dhatrak|he|his|him)\b/.test(t) && !/\b(?:would|i(?:'d)?) like\b|\b(?:projects?|apps?|studio)\b/.test(t) ? say(ABOUT.person, [LINKS.research, chip('Tanmay Studio')]) : null)],
   [/\b(?:hire|hiring|available|availability|recruit\w*|job|open to work|interview|looking for work|vacanc\w*)\b/, (t) => (/\b(?:your job|your work)\b/.test(t) ? null : HIM.test(t) || /\b(?:hire|hiring|recruit\w*|available|open to work|interview)\b/.test(t) ? say(ABOUT.hire, [LINKS.resume, LINKS.contact, LINKS.linkedin], { mood: 'smile' }) : null)],
   [/\b(?:resume|résumé|cv|curriculum)\b/, () => say('Here is Tanmay’s résumé.', [LINKS.resume])],
   [/\b(?:contact|e-?mail|reach|get in touch|message|write to|linkedin|talk to (?:tanmay|him))\b/, (t) => (HIM.test(t) || /^(?:contact|how (?:can|do) i (?:contact|reach)|get in touch|linkedin|email)\b/.test(t) ? say(ABOUT.contact, [LINKS.contact, LINKS.linkedin]) : null)],
   [/\bgithub\b|\bsource code\b/, () => say('Tanmay’s public code is on GitHub.', [LINKS.github])],
+  [/./, (t, me, last) => studio(t, last)],
   [/./, (t) => { const found = /^(?:what is|what's|define|explain) (?:an? )?(?:incident response|threat hunting|inventory|detection engineering|access governance)$/.test(t) ? null : PROJECTS.find((item) => item.match.test(t)); return found ? say(found.text, found.links) : null; }],
-  [/\b(?:projects?|portfolio|demos?|labs?|what (?:has|did) (?:tanmay|he) (?:buil[dt]|made?|creat\w*))\b/, (t) => (HIM.test(t) || /^(?:show|see|open|list|tell|what|which|projects?|demos?)\b/.test(t) && !/\bmanhattan|\bproject management\b/.test(t) ? say(ABOUT.projects, [...[0, 1, 3].map((i) => ({ label: PROJECTS[i].name, href: PROJECTS[i].links[0].href })), LINKS.projects]) : null)],
+  [/\b(?:projects?|portfolio|demos?|labs?|what (?:has|did) (?:tanmay|he) (?:buil[dt]|made?|creat\w*))\b/, (t) => (HIM.test(t) || /^(?:show|see|open|list|tell|what|which|projects?|demos?)\b/.test(t) && !/\bmanhattan|\bproject management\b/.test(t) ? say(ABOUT.projects, [...[0, 1].map((i) => ({ label: PROJECTS[i].name, href: PROJECTS[i].links[0].href })), chip('Tanmay Studio'), LINKS.projects]) : null)],
   [/\b(?:certif\w*|credentials?|mcfe|magnet|security\+|comptia|qualif\w*)\b/, (t) => (HIM.test(t) || /^(?:certif\w*|credentials?|show|what certif\w*|which certif\w*|tell me about (?:the )?certif\w*)\b/.test(t) ? say(ABOUT.certifications, [LINKS.credentials]) : null)],
-  [/\b(?:education|degree|study|studied|university|college|masters?'?s?|graduat\w*|school)\b/, (t) => (/\b(?:tanmay|dhatrak|he|his)\b/.test(t) || /^education$/.test(t) ? say(ABOUT.education, [LINKS.about]) : null)],
+  [/\b(?:education|degree|study|studied|university|college|masters?'?s?|graduat\w*|school)\b/, (t) => (/\b(?:tanmay|dhatrak|he|his)\b/.test(t) || /^education$/.test(t) ? say(ABOUT.education, [chip('His bachelor’s', 'What is Tanmay’s bachelor’s degree?'), chip('His master’s', 'What is Tanmay’s master’s degree?'), LINKS.about]) : null)],
   [/\b(?:experience|work(?:ed|s)?|career|internships?|employ\w*|background|palladium)\b/, (t) => (HIM.test(t) || /^(?:work )?(?:experience|career|background|internships?)$/.test(t) ? say(ABOUT.experience, [LINKS.experience, LINKS.resume]) : null)],
   [/\b(?:skills?|good at|strengths?|tools?|technolog\w*|languages?|expert\w*|speciali[sz]\w*)\b/, (t) => (HIM.test(t) || /^(?:skills?|strengths?)$/.test(t) ? say(ABOUT.skills, [LINKS.resume, LINKS.projects]) : null)],
   [/\bnon[- ]?human identit\w*\b/, (t) => (HIM.test(t) ? say(ABOUT.focus, PROJECTS[1].links) : say(`A non-human identity is an account used by software instead of a person, such as a service account, an app or an AI agent. ${ABOUT.focus}`, PROJECTS[1].links))],
   [/\b(?:research|papers?|publications?|published|stud(?:y|ies)|journal)\b/, (t) => (HIM.test(t) || /^(?:show me (?:the )?)?(?:research|papers?|publications?)(?: papers?)?$/.test(t) ? say(ABOUT.research, [LINKS.research]) : null)],
   [/\bwhere\b.*\b(?:live|lives|based|from|located)\b|\blocation\b/, (t) => (HIM.test(t) ? say(ABOUT.location, [LINKS.contact]) : /\byou\b/.test(t) ? say('I live in your browser right now. The full me lives on Tanmay’s laptop.') : null)],
   [/\b(?:investigation room|cases?|mystery)\b/, (t) => (/^(?:show|open|give|start|investigat)/.test(t) ? say('The Investigation Room has three short cases. Look at the evidence, make a call, then compare your thinking.', [LINKS.cases]) : null)],
-  [/^(?:who(?:'s| is)|tell me (?:more |something )?about|about|introduce(?: me to)?|describe|what about|do you know)\s+(?:your\s+)?(?:master\s+)?(?:tanmay(?: dhatrak)?|him|master|boss|creator|owner)\b|^(?:tanmay|about)$/, () => say(ABOUT.who, [LINKS.about, LINKS.projects, LINKS.resume])],
+  [/^(?:who(?:'s| is)|tell me (?:more |something )?about|about|introduce(?: me to)?|describe|what about|do you know)\s+(?:your\s+)?(?:master\s+)?(?:tanmay(?: dhatrak)?|him|master|boss|creator|owner)\b|^(?:tanmay|about)$/, () => say(ABOUT.who, [chip('Tell me more', 'Tell me more about Tanmay'), chip('Tanmay Studio'), LINKS.projects, LINKS.resume], { about: { him: 0 } })],
 
   [/\b(?:access|see|open|read|control|connect\w*)\b.*\b(?:(?:tanmay|his)(?:'s)? (?:laptop|computer|files?|chats?|messages?|data)|(?:my|the) (?:laptop|computer|files?|camera))\b/, () => say('No. This public version runs only in your browser. It can’t reach Tanmay’s laptop, and it can’t see your files either.')],
   [/\b(?:privacy|private|do you (?:save|store|record|remember|keep)|is this (?:safe|recorded|saved)|my data)\b/, () => say(HERSELF.privacy)],
@@ -138,14 +213,16 @@ const RULES = [
   [/^(?:open|play|close|start|launch|turn|set|remind|call|send|book|order|buy|pay)\b/, () => say('On Tanmay’s laptop I could do that. This public version stays inside this page, so it can’t open apps, set reminders or send anything. I can answer questions, though!')],
 ];
 
-export function quickAnswer(message, { name = 'Marie', now = new Date() } = {}) {
+const STORY = () => say(ABOUT.story, [chip('Research', 'What research has Tanmay done?'), chip('Experience', 'What experience does Tanmay have?'), chip('Tanmay Studio'), LINKS.resume], { mood: 'smile', about: { him: 1 } });
+export function quickAnswer(message, { name = 'Marie', now = new Date(), last = null } = {}) {
   const text = tidy(message); if (!text) return say(GREETING[name.toLowerCase()] || GREETING.marie);
   if (/^(?:switch|change|go|talk|speak)(?: (?:back|over))? to (?:marie|star)$|^(?:call|get|bring|i want) (?:marie|star)$/.test(text)) return { text: '', links: [], persona: /star$/.test(text) ? 'star' : 'marie' };
   if (/^(?:stop|quiet|be quiet|silence|stop (?:talking|speaking)|enough)$/.test(text)) return { text: '', links: [], stop: true };
   if (/^(?:mute|unmute)(?: yourself)?$/.test(text)) return { text: text.startsWith('un') ? 'My voice is on again.' : 'My voice is off. You can still read me.', links: [], voice: text.startsWith('un') };
   const result = sum(text); if (result !== null) return say(`That’s ${result}.`);
   const time = clock(text, now); if (time) return say(time);
-  for (const [pattern, reply] of RULES) { if (!pattern.test(text)) continue; const found = reply(text, name); if (found) return found; }
+  if (last && 'him' in last && /^(?:(?:and )?(?:tell me |say |give me )?(?:some )?more(?: about (?:it|that))?|go on|continue|and|what else|anything else|yes|yes please|sure)$/.test(text)) return [STORY, () => say(ABOUT.experience, [LINKS.experience, LINKS.resume, chip('Tanmay Studio')], { about: { him: 2 } }), overview][last.him]();
+  for (const [pattern, reply] of RULES) { if (!pattern.test(text)) continue; const found = reply(text, name, last); if (found) return found; }
   return null;
 }
 // A question about Tanmay that no rule knows must not be guessed, not by Wikipedia either.

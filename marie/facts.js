@@ -1,4 +1,7 @@
-// What Marie may say about Tanmay. Everything here is already public in the portfolio.
+// What Marie may say about Tanmay: what the portfolio and résumé say, plus what Tanmay asked her to tell (birthplace, curiosity, automation, the studio).
+import { STUDIO, built, planned } from './studio.js?v=2';
+const COUNT = `${STUDIO.length} software projects, ${built.length} of them built and ${planned.length} still planned`;
+
 export const GREETING = {
   marie: 'Hi, I am Marie, Master Tanmay’s Sole Personal Assistant.',
   star: 'Hi, I am Star, Marie’s twin. Pick a topic and let’s get to it.',
@@ -25,25 +28,37 @@ export const PROJECTS = [
 ];
 
 export const ABOUT = {
-  who: 'Tanmay Dhatrak works in security operations and identity security: investigating suspicious sign-ins, tracing incidents, and reviewing what apps and AI agents can access. Tanmay is a Magnet Certified Forensics Examiner with an M.S. in Cyber Security from the University of Alabama at Birmingham.',
-  education: 'Tanmay has an M.S. in Cyber Security from the University of Alabama at Birmingham (2026) and a B.Tech. in Computer Engineering, with Cyber Security and Forensics, from Sandip University (2023).',
+  who: 'Tanmay Dhatrak works in security operations and identity security: investigating suspicious sign-ins, tracing incidents, and reviewing what apps and AI agents can access. He is a Magnet Certified Forensics Examiner with an M.S. in Cyber Security from the University of Alabama at Birmingham.',
+  story: `Tanmay was born in Nashik, India. He did his bachelor’s there: a B.Tech. in Computer Engineering, with Cyber Security and Forensics, at Sandip University. Then he moved on to a master’s in Cyber Security at the University of Alabama at Birmingham. He is into research, always curious, and he wants to automate things. In Tanmay Studio he keeps a list of ${COUNT}.`,
+  born: 'Tanmay was born in Nashik, India.',
+  from: 'Tanmay was born in Nashik, India, and is now based in Birmingham, Alabama.',
+  education: 'Tanmay studied cyber security. He has a B.Tech. in Computer Engineering, with Cyber Security and Forensics, from Sandip University in Nashik (2023), and an M.S. in Cyber Security from the University of Alabama at Birmingham (2026).',
+  bachelor: 'Tanmay’s bachelor’s degree is a B.Tech. in Computer Engineering, with Cyber Security and Forensics. He finished it in 2023 at Sandip University in Nashik, India, with a CGPA of 8.53 out of 10.',
+  master: 'Tanmay’s master’s degree is an M.S. in Cyber Security from the University of Alabama at Birmingham. He finished it in 2026 with a GPA of 3.8 out of 4.',
+  grades: 'In his master’s Tanmay had a GPA of 3.8 out of 4, and in his bachelor’s a CGPA of 8.53 out of 10.',
+  person: 'Tanmay is always curious and into research, and he wants to automate things. You can see that in his pilot studies and in Tanmay Studio.',
+  automation: 'Tanmay wants to automate things. He holds the Google IT Automation with Python certificate, and in Tanmay Studio he has built the AI Automation Studio, where you draw an automation and it runs step by step.',
+  studio: `Tanmay Studio is Tanmay’s own workshop for software. Its list has ${COUNT}. They range from security and AI to business apps and games. Pick a theme, or ask me about any project by name or number.`,
+  notOnline: 'Most studio apps run only on Tanmay’s own laptop, so they can’t be opened or downloaded here. What you can try right now are his security labs, like AlertLantern.',
+  how: 'Tanmay decides what gets built, and builds with the help of AI. The finished studio apps run on his own computer, in the browser.',
   experience: 'Tanmay was an IT Consultant at Palladium in 2024, defining business requirements and helping to develop security policies. Before that came internships at Thane Municipal Corporation, Slash Mark, MotionCut, Surya IT Solutions and Synapse, covering IT, cyber security, web and Java development.',
   certifications: 'Tanmay is a Magnet Certified Forensics Examiner since October 2026, and holds the Google IT Automation with Python certificate and HackerRank’s Java (Basic). Next is CompTIA Security+, with the exam planned for January 2027.',
   skills: 'Tanmay’s main strengths are investigating security alerts, digital forensics with Magnet Axiom, writing and testing detection rules, and reviewing who and what has access. On the software side there is Python, Java and web development.',
+  tools: 'On his résumé Tanmay lists Python, Java, REST APIs, Linux, Splunk, Wireshark, Magnet AXIOM and Microsoft Entra ID.',
   focus: 'Tanmay’s focus is non-human identity security: checking what service accounts, apps and AI agents are allowed to do, and whether they really need it.',
-  research: 'Tanmay has four AI-assisted pilot studies on alert triage, excessive permissions, missing sign-in logs and checking incident claims. They use fictional data and are not peer reviewed. There is also a journal article on a health record system, published in June 2023 with three co-authors.',
+  research: 'Tanmay is into research and always curious. He has four AI-assisted pilot studies on alert triage, excessive permissions, missing sign-in logs and checking incident claims. They use fictional data and are not peer reviewed. There is also a journal article on a health record system, published in June 2023 with three co-authors.',
   hire: 'Yes! Tanmay is open to SOC analyst roles, and also interested in digital forensics and identity and access management. The best next step is the résumé, or a short message.',
   contact: 'You can write to Tanmay from the contact section, or connect on LinkedIn.',
   location: 'Tanmay is based in Birmingham, Alabama.',
-  projects: 'Tanmay has built security labs you can try right here in the browser: AlertLantern, the Cloud Identity Audit, a detection test suite and more. Which one would you like to see?',
-  private: 'A good assistant keeps secrets. I only share what Tanmay has published here. For anything else, please ask Tanmay directly.',
+  projects: `Tanmay has security labs you can try right here in the browser, like AlertLantern and the Cloud Identity Audit. And in Tanmay Studio he has a list of ${COUNT}. Which would you like to see?`,
+  private: 'A good assistant keeps secrets. I only share what Tanmay wants visitors to know. For anything else, please ask him directly.',
 };
 
 export const HERSELF = {
   who: 'I’m Marie, Tanmay’s personal assistant. I can tell you about Tanmay’s work, look things up on Wikipedia, do sums, tell the time anywhere, and keep you company.',
   made: 'Tanmay designed me, and I was built with the help of AI. My face is a network of about 4,200 connected points, drawn live in your browser.',
   real: 'I’m an AI assistant, not a person. The full Marie lives on Tanmay’s laptop. There I work offline, listen for “Hey Marie”, open apps, set reminders and read documents. This is my public version: it runs in your browser and has no connection to that laptop.',
-  can: 'Ask me about Tanmay’s projects, experience, certifications or research. I can also answer facts from Wikipedia, do sums, tell the time in other cities, tell a joke or flip a coin. On a good computer you can wake my full AI, and then we can chat about anything.',
+  can: 'Ask me about Tanmay’s story, studies, work or research, or about any project in Tanmay Studio. I can also answer facts from Wikipedia, do sums, tell the time in other cities, tell a joke or flip a coin. On a good computer you can wake my full AI, and then we can chat about anything.',
   privacy: 'This chat stays in your browser and disappears when you close the page. When I look up a fact, those words go to Wikipedia. Your browser’s own voice features may use its maker’s service.',
   star: 'Star is my twin: confident, practical and straight to the point. Use the switch under my picture to meet her.',
   tech: 'My quick answers are fixed rules plus Wikipedia. My full AI is Qwen3, an open model with 1.7 billion parameters. It runs on your own graphics card through WebGPU, so there is no AI server behind me.',

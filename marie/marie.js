@@ -1,11 +1,11 @@
-import { quickAnswer, factQuestion, followsOn, lookUp, withTopic, aboutTanmay, tidy, UNKNOWN } from './brain.js';
-import { GREETING, instructions } from './facts.js';
+import { quickAnswer, factQuestion, followsOn, lookUp, withTopic, aboutTanmay, tidy, UNKNOWN } from './brain.js?v=2';
+import { GREETING, instructions } from './facts.js?v=2';
 import { letter, rings } from './hud.js';
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, className = '', text = '') => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; };
 const MODEL = 'Qwen3-1.7B-q4f16_1-MLC'; const SIZE = 'about 1 GB';
-let twin = 'marie'; let voiceOn = 'speechSynthesis' in window; let greeted = false; let busy = null; let lastTopic = ''; let history = []; let aboutHim = false;
+let twin = 'marie'; let voiceOn = 'speechSynthesis' in window; let greeted = false; let busy = null; let lastTopic = ''; let history = []; let aboutHim = true; let last = null; // "he" means Tanmay until she has talked about someone else
 const nameOf = () => (twin === 'star' ? 'Star' : 'Marie');
 
 // ---------- Her face ----------
@@ -36,13 +36,20 @@ const showStop = () => { $('stop').hidden = !busy && !speaking; };
 
 // ---------- The conversation ----------
 const log = $('log'); const follow = () => { log.scrollTop = log.scrollHeight; };
-function write(who, text, { links = [], source } = {}) {
+function write(who, text, { links = [], source, list } = {}) {
   const line = make('div', `line ${who}`); line.append(make('p', '', text)); const row = make('div', 'links'); addLinks(row, links); line.append(row);
   if (source) { const from = make('p', 'source', 'Source: '); from.append(anchor(`${source.title} (Wikipedia)`, source.url)); line.append(from); }
-  log.append(line); follow(); return line;
+  if (list) line.append(...list.map(part));
+  log.append(line); follow(); if (line.offsetHeight > log.clientHeight) log.scrollTop = line.offsetTop - log.offsetTop - 6; return line;
+}
+// Studio projects as a list: press one to hear about it.
+function part({ name, items }) {
+  const box = make('div', 'part'); if (name) box.append(make('h3', '', `${name} (${items.length})`)); const list = make('ul');
+  for (const item of items) { const row = make('li'); const button = make('button', '', item.name); button.type = 'button'; button.prepend(make('span', 'nr', String(item.n))); button.append(make('span', item.built ? 'tag built' : 'tag', item.built ? 'Built' : 'Planned')); button.addEventListener('click', () => ask(item.ask)); row.append(button); list.append(row); }
+  box.append(list); return box;
 }
 function anchor(label, href) { const a = make('a', '', label); a.href = href; if (/^https?:/.test(href) || /\.pdf$/.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }
-function addLinks(row, links) { for (const item of links) { if (item.run) { const button = make('button', '', item.label); button.type = 'button'; button.addEventListener('click', item.run); row.append(button); } else row.append(anchor(item.label, item.href)); } }
+function addLinks(row, links) { for (const item of links) { if (item.run || item.ask) { const button = make('button', '', item.label); button.type = 'button'; button.addEventListener('click', item.run || (() => ask(item.ask))); row.append(button); } else row.append(anchor(item.label, item.href)); } }
 function greet() { if (greeted) return; greeted = true; rest(); speak(GREETING[twin]); }
 
 function setTwin(id) {
@@ -57,21 +64,23 @@ function finish(reply) {
 const remember = (role, content) => { history.push({ role, content: content.slice(0, 500) }); history = history.slice(-4); };
 
 async function ask(message) {
-  const words = message.trim().slice(0, 500); if (!words) return; stopWork(); greeted = true; document.body.classList.remove('info'); $('info-toggle').setAttribute('aria-expanded', 'false');
-  document.body.classList.remove('fresh'); write('you', words); remember('user', words);
-  const quick = quickAnswer(words, { name: nameOf() });
+  const typed = message.trim().slice(0, 500); if (!typed) return; stopWork(); greeted = true; document.body.classList.remove('info'); $('info-toggle').setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('fresh'); write('you', typed); remember('user', typed);
+  // After "Who was Alan Turing?", "he" is Turing and not Tanmay.
+  const words = !aboutHim && lastTopic ? typed.replace(/\b(he|she|him|his|her)\b/i, (word) => (/^his$/i.test(word) ? `${lastTopic}'s` : lastTopic)) : typed;
+  const quick = quickAnswer(words, { name: nameOf(), last }); if (quick) last = quick.about || null;
   if (quick) {
     if (quick.persona) { if (quick.persona === twin) finish({ text: `I’m right here. It’s me, ${nameOf()}.`, links: [] }); else setTwin(quick.persona); return; }
     if (quick.stop) { rest(); return; } if ('voice' in quick) setVoice(quick.voice);
-    aboutHim = /\bTanmay\b/.test(quick.text) && quick.links.length > 0; finish(quick); return;
+    if (/\bTanmay\b/.test(quick.text) && quick.links.length) aboutHim = true; finish(quick); return;
   }
   // Facts about Tanmay come only from the fixed list, never from the AI or Wikipedia.
-  aboutHim = aboutTanmay(words, aboutHim); if (aboutHim) { finish(UNKNOWN); return; }
+  if (aboutTanmay(words, aboutHim)) { aboutHim = true; finish(UNKNOWN); return; }
   const mine = busy = new AbortController(); document.body.classList.add('busy'); mood('Thinking', { thinking: true }); showStop();
   try {
     let found = null; let failed = false; const topic = factQuestion(withTopic(tidy(words), lastTopic));
     if (topic) { const limit = setTimeout(() => mine.abort('slow'), 9000); try { found = await lookUp(topic, { signal: mine.signal }); } catch { failed = true; } clearTimeout(limit); if (mine.signal.aborted && mine.signal.reason !== 'slow') return; }
-    if (found) lastTopic = found.title.replace(/\s*\(.*\)$/, '');
+    if (found) { lastTopic = found.title.replace(/\s*\(.*\)$/, ''); aboutHim = false; last = null; }
     if (ai) {
       // A very long talk may not fit in her head: then she tries again with this question alone.
       const tooLong = (error) => /exceed|context window/i.test(error?.message);
