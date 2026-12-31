@@ -1,6 +1,6 @@
 // What Marie may say about Tanmay. Everything here is already public in the portfolio.
 export const GREETING = {
-  marie: 'Hi, I am Marie, Master Tanmay’s Soul Personal Assistant.',
+  marie: 'Hi, I am Marie, Master Tanmay’s Sole Personal Assistant.',
   star: 'Hi, I am Star, Marie’s twin. Pick a topic and let’s get to it.',
 };
 
